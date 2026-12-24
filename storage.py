@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 
+TASKS_FILE = Path('tasks.json')
 
 def load_notes(folder: str) -> list[dict]:
     folder_path = Path(folder)
@@ -19,7 +20,7 @@ def load_notes(folder: str) -> list[dict]:
 
 
 def get_tasks() -> list[dict]:
-    tasks_path = Path("tasks.json")
+    tasks_path = TASKS_FILE
     try:
         with tasks_path.open("r", encoding="utf-8") as f:
             return json.load(f)
@@ -28,9 +29,9 @@ def get_tasks() -> list[dict]:
 
 
 def add_task(title: str, priority: str):
-    tasks_path = Path("tasks.json")
+    tasks_path = TASKS_FILE
     task_list = get_tasks()
-    task_list.append({"title": title, "priority": priority})
+    task_list.append({"title": title, "priority": priority.lower()})
     with tasks_path.open("w", encoding="utf-8") as f:
         json.dump(task_list, f, indent=2)
 
